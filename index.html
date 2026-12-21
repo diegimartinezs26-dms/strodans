@@ -38,6 +38,10 @@ nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
 .hero h1{font-size:clamp(44px,9.4vw,148px);font-weight:300;letter-spacing:-.035em;line-height:.92}
 .hero h1 span{display:block;font-weight:600}
 .hero p.lede{margin:18px 0 0;font-size:clamp(17px,1.6vw,20px);max-width:36ch;color:#bfc2c3}
+.badges{display:flex;flex-wrap:wrap;gap:clamp(8px,1.2vw,14px);margin:26px 0 0;padding:0;list-style:none}
+.badges a{display:block;width:clamp(52px,5vw,72px);border-radius:12px;transition:transform .2s}
+.badges a:hover{transform:translateY(-3px)}
+.badges img{width:100%;height:auto;display:block}
 .live{font-size:14px;display:grid;gap:6px;justify-items:end;text-align:right;padding-bottom:6px;color:#bfc2c3}
 .live span{display:flex;align-items:center;gap:8px}
 .live i{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(167,191,178,.15)}
@@ -62,6 +66,7 @@ nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
    <p class="role">Ingeniero de Continuidad Operacional, especialista Genesys Cloud CX</p>
    <h1>Diego<span>Martínez</span></h1>
    <p class="lede">Cuido que la operación de un contact center siga en línea, y me entero antes que nadie cuando algo cambia.</p>
+   <ul class="badges" id="badges" aria-label="Credenciales Genesys verificadas en Credly"></ul>
   </div>
   <div class="live" aria-label="Regiones de Genesys Cloud que sigo">
    <span><i></i>São Paulo</span>
@@ -93,7 +98,7 @@ nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
   <div>
    <p class="bio">Administro plataformas de contact center sobre Genesys Engage y Genesys Cloud CX. Vengo del monitoreo de infraestructura y del desarrollo frontend, así que junto operación de servidores, resolución de incidencias y programación. Hacia allá voy: desarrollo full stack y gestión ágil de proyectos.</p>
    <div class="facts">
-    <div class="fact"><b>3</b><span>certificaciones Genesys</span></div>
+    <div class="fact"><b>5</b><span>credenciales Genesys</span></div>
     <div class="fact"><b>2023</b><span>llegué a e-Contact</span></div>
     <div class="fact"><b>2</b><span>regiones que sigo en vivo</span></div>
    </div>
@@ -211,7 +216,9 @@ nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
 .lower{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,4vw,56px)}
 .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
 .cert{display:flex;align-items:center;gap:16px;padding:18px 20px 18px 16px;border-radius:16px;background:var(--coal);color:var(--chalk)}
-.cert svg{width:42px;height:42px;flex:none}
+.cert img{width:56px;height:56px;flex:none;object-fit:contain}
+.cert{text-decoration:none}
+.cert:hover{background:#2b2e31}
 .cert b{display:block;font-family:Unbounded,sans-serif;font-weight:400;font-size:16px;line-height:1.25}
 .cert small{font-size:14px;color:#a9adb0}
 .edu{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px}
@@ -244,7 +251,7 @@ nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
   </div>
   <div class="lower">
    <div>
-    <h3 class="sub">Certificaciones</h3>
+    <h3 class="sub">Certificaciones y badges</h3>
     <div class="certs" id="certs"></div>
    </div>
    <div>
@@ -294,8 +301,16 @@ const stack=[
 const col={'Python':'#a7bfb2','React':'#b8b1cb','Platform API de Genesys Cloud':'#d6b19d','Consumo y límites de API':'#d6b19d'};
 document.getElementById('rows').innerHTML=stack.map(([n,items,key])=>`<div class="row"><b>${esc(n)}</b><ul class="chips">${items.map(i=>`<li${key.includes(i)?` class="k" style="--c:${col[i]}"`:''}>${esc(i)}</li>`).join('')}</ul></div>`).join('');
 
-const certs=[['Genesys Cloud Professional','Ago 2026, vigente hasta ago 2028','#a7bfb2'],['Genesys Orchestrators: Composer','Oct 2026','#d6b19d'],['Genesys Cloud CX Outbound','Dic 2025, vigente hasta dic 2027','#b8b1cb']];
-document.getElementById('certs').innerHTML=certs.map(([n,d,c])=>`<div class="cert"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="3"/><path d="m14 22 6 6 11-12" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>${esc(n)}</b><small>${esc(d)}</small></div></div>`).join('');
+const cred=id=>`https://www.credly.com/badges/${id}`,img=u=>`https://images.credly.com/images/${u}/blob`;
+const certs=[
+ ['Genesys Cloud Professional','Ago 2026, vigente hasta ago 2028','a4433033-3e76-483e-8002-d059d89554ec','e77e519a-c4e2-48be-b144-d1267e6b2296'],
+ ['Genesys Cloud CX Outbound','Dic 2025, vigente hasta dic 2027','f2518b5b-8346-4f6f-9598-c404f770f6af','e5c98603-bac8-4724-a446-ebe42f8846a8'],
+ ['Genesys Orchestrators: Composer','Oct 2026','3df9b153-c582-4e65-b29b-1f746f716f40','29375627-882a-4f80-8892-bc5636896f0a'],
+ ['Genesys Orchestrators: Conductor','Oct 2026','b37af278-9ca8-4151-b15f-43b2f16147c3','14f38f28-3389-4022-b7a4-58f2ae0f77e9'],
+ ['Genesys Orchestrators: Producer','May 2026','ee688725-b264-4249-9274-3ccdc5308dec','a5ce4cc8-b9c5-4b8d-aa05-b8abf6d1440a'],
+];
+document.getElementById('badges').innerHTML=certs.map(([n,,id,u])=>`<li><a href="${cred(id)}" target="_blank" rel="noopener" title="${esc(n)}"><img src="${img(u)}" alt="Badge ${esc(n)}" width="72" height="72"></a></li>`).join('');
+document.getElementById('certs').innerHTML=certs.map(([n,d,id,u])=>`<a class="cert" href="${cred(id)}" target="_blank" rel="noopener"><img src="${img(u)}" alt="" width="56" height="56" loading="lazy"><div><b>${esc(n)}</b><small>${esc(d)}</small></div></a>`).join('');
 
 const g=document.getElementById('gauge'),N=48,lim=150,vals=[];
 for(let i=0;i<N;i++)vals.push(Math.round(58+34*Math.sin(i/5)+18*Math.sin(i/1.7)+(i>34&&i<40?40:0)));
@@ -314,14 +329,15 @@ document.getElementById('tiles').innerHTML=tiles.map(t=>`<div class="tile" style
 
 const cv=document.getElementById('wave'),cx=cv.getContext('2d'),hero=document.getElementById('top');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W=0,H=0,px=-1,energy=0,target=0,t=0;
-const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);if(still)draw()};
+let W=0,H=0,MID=0,AMP=0,px=-1,energy=0,target=0,t=0;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);const nb=hero.querySelector('nav').offsetHeight,ct=hero.querySelector('.hero').offsetTop,gap=Math.max(ct-nb,120);MID=nb+gap/2;AMP=Math.min(H*.13,gap*.42);if(still)draw()};
 new ResizeObserver(size).observe(hero);
-hero.addEventListener('pointermove',e=>{px=e.clientX-hero.getBoundingClientRect().left;target=1});
+const aim=e=>{px=e.clientX-hero.getBoundingClientRect().left;target=1};hero.addEventListener('pointermove',aim);hero.addEventListener('pointerdown',aim);
+if(matchMedia('(hover: none)').matches)document.querySelector('.hint').textContent='Toca la línea: así suena una operación en vivo.';
 hero.addEventListener('pointerleave',()=>{target=0;px=-1});
 const layers=[{c:'184,177,203',a:.3,amp:.55,f:1.3,sp:.4,w:1},{c:'167,191,178',a:.45,amp:.8,f:2.1,sp:.7,w:1.4},{c:'227,228,225',a:.95,amp:1,f:3.2,sp:1.1,w:2.2}];
-function line(L,mid){cx.beginPath();for(let x=0;x<=W;x+=4){const u=x/W,near=px<0?0:Math.exp(-(((x-px)/(W*.16))**2)),env=.25+.75*energy*near+.12*Math.sin(u*Math.PI),y=mid+Math.sin(u*Math.PI*2*L.f+t*L.sp)*Math.sin(u*Math.PI*7.3*L.f-t*L.sp*1.7)*H*.13*L.amp*env;x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.lineWidth=L.w;cx.strokeStyle=`rgba(${L.c},${L.a})`;cx.stroke()}
-function draw(){cx.clearRect(0,0,W,H);const mid=H*(W<700?.27:.3);layers.forEach(L=>line(L,mid));const hot=px<0?W*.78:px;cx.beginPath();cx.arc(hot,mid,6,0,Math.PI*2);cx.fillStyle='#d6b19d';cx.fill();cx.beginPath();cx.arc(hot,mid,14+energy*8,0,Math.PI*2);cx.strokeStyle='rgba(214,177,157,.45)';cx.lineWidth=2;cx.stroke()}
+function line(L,mid){cx.beginPath();for(let x=0;x<=W;x+=4){const u=x/W,near=px<0?0:Math.exp(-(((x-px)/(W*.16))**2)),env=.25+.75*energy*near+.12*Math.sin(u*Math.PI),y=mid+Math.sin(u*Math.PI*2*L.f+t*L.sp)*Math.sin(u*Math.PI*7.3*L.f-t*L.sp*1.7)*AMP*L.amp*env;x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.lineWidth=L.w;cx.strokeStyle=`rgba(${L.c},${L.a})`;cx.stroke()}
+function draw(){cx.clearRect(0,0,W,H);const mid=MID;layers.forEach(L=>line(L,mid));const hot=px<0?W*.78:px;cx.beginPath();cx.arc(hot,mid,6,0,Math.PI*2);cx.fillStyle='#d6b19d';cx.fill();cx.beginPath();cx.arc(hot,mid,14+energy*8,0,Math.PI*2);cx.strokeStyle='rgba(214,177,157,.45)';cx.lineWidth=2;cx.stroke()}
 function tick(){energy+=(target-energy)*.06;t+=.016;draw();requestAnimationFrame(tick)}
 if(still)size();else requestAnimationFrame(tick);
 }
