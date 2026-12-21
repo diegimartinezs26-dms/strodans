@@ -39,7 +39,7 @@ nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
 .hero h1 span{display:block;font-weight:600}
 .hero p.lede{margin:18px 0 0;font-size:clamp(17px,1.6vw,20px);max-width:36ch;color:#bfc2c3}
 .badges{display:flex;flex-wrap:wrap;gap:clamp(8px,1.2vw,14px);margin:26px 0 0;padding:0;list-style:none}
-.badges a{display:block;width:clamp(52px,5vw,72px);border-radius:12px;transition:transform .2s}
+.badges a{display:block;width:clamp(60px,7.5vw,108px);border-radius:12px;transition:transform .2s}
 .badges a:hover{transform:translateY(-3px)}
 .badges img{width:100%;height:auto;display:block}
 .live{font-size:14px;display:grid;gap:6px;justify-items:end;text-align:right;padding-bottom:6px;color:#bfc2c3}
@@ -309,7 +309,7 @@ const certs=[
  ['Genesys Orchestrators: Conductor','Oct 2026','b37af278-9ca8-4151-b15f-43b2f16147c3','14f38f28-3389-4022-b7a4-58f2ae0f77e9'],
  ['Genesys Orchestrators: Producer','May 2026','ee688725-b264-4249-9274-3ccdc5308dec','a5ce4cc8-b9c5-4b8d-aa05-b8abf6d1440a'],
 ];
-document.getElementById('badges').innerHTML=certs.map(([n,,id,u])=>`<li><a href="${cred(id)}" target="_blank" rel="noopener" title="${esc(n)}"><img src="${img(u)}" alt="Badge ${esc(n)}" width="72" height="72"></a></li>`).join('');
+document.getElementById('badges').innerHTML=certs.map(([n,,id,u])=>`<li><a href="${cred(id)}" target="_blank" rel="noopener" title="${esc(n)}"><img src="${img(u)}" alt="Badge ${esc(n)}" width="108" height="108"></a></li>`).join('');
 document.getElementById('certs').innerHTML=certs.map(([n,d,id,u])=>`<a class="cert" href="${cred(id)}" target="_blank" rel="noopener"><img src="${img(u)}" alt="" width="56" height="56" loading="lazy"><div><b>${esc(n)}</b><small>${esc(d)}</small></div></a>`).join('');
 
 const g=document.getElementById('gauge'),N=48,lim=150,vals=[];
